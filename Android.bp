@@ -2,6 +2,11 @@ soong_namespace {
     imports: [
         "hardware/google/interfaces",
         "hardware/google/pixel",
+        "hardware/google/pixel/power-libperfmgr",
+        "hardware/google/pixel/thermal",
+        "hardware/qcom-caf/sm8150/audio",
+        "hardware/google/pixel/health",
+        "hardware/google/pixel/pixelstats",
     ],
 }
 
@@ -34,4 +39,12 @@ license {
         "legacy_unencumbered",
     ],
     // large-scale-change unable to identify any license_text files
+}
+
+cc_binary {
+    name: "bootkmsgd",
+    srcs: ["boot-test/bootkmsgd.c"],
+    vendor: true,
+    init_rc: ["boot-test/bootkmsgd.rc"],
+    cflags: ["-Wall", "-Werror"],
 }

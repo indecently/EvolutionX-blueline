@@ -62,6 +62,9 @@ type qmuxd_socket, file_type;
 type netmgrd_socket, file_type;
 type thermal_socket, file_type;
 
+# Temporary Android 17 early-boot diagnostic trace on the metadata partition.
+type boot_kmsglog_file, file_type;
+
 type ims_socket, file_type;
 type ipacm_socket, file_type;
 type cnd_socket, file_type;

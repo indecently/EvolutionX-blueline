@@ -5,6 +5,7 @@
 #
 
 # Inherit some common Lineage stuff.
+TARGET_INCLUDE_GOOGLE_SEARCH := true
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
 # Inherit device configuration
@@ -22,8 +23,6 @@ TARGET_SCREEN_HEIGHT := 2160
 TARGET_SCREEN_WIDTH := 1080
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildDesc="blueline-user 12 SP1A.210812.016.C2 8618562 release-keys" \
-    BuildFingerprint=google/blueline/blueline:12/SP1A.210812.016.C2/8618562:user/release-keys \
     DeviceProduct=blueline
 
 $(call inherit-product, vendor/google/blueline/blueline-vendor.mk)

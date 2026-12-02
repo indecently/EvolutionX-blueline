@@ -42,6 +42,7 @@ PRODUCT_PACKAGES += \
     vendor.lineage.livedisplay-service.sdm
 
 $(call soong_config_set,livedisplay_sdm,enable_dm,false)
+$(call soong_config_set,livedisplay_sdm,enable_pa,true)
 
 # Parts
 PRODUCT_PACKAGES += \
@@ -57,10 +58,6 @@ PRODUCT_PACKAGES += \
 # CHRE
 PRODUCT_PACKAGES += \
     chre_daemon_msm
-
-# Configstore
-PRODUCT_PACKAGES += \
-    disable_configstore
 
 # Display
 $(call soong_config_set,qtidisplay,drmpp,true)

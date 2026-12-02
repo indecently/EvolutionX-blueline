@@ -3,6 +3,7 @@ drm.service.enabled=true
 media.mediadrmservice.enable=true
 
 # Graphics
+ro.hardware.gralloc=qcom
 ro.hardware.egl=adreno
 ro.hardware.vulkan=adreno
 

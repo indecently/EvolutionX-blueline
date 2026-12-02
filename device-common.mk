@@ -82,17 +82,14 @@ PRODUCT_PROPERTY_OVERRIDES += aaudio.mmap_exclusive_policy=2
 # A low number, like 48, might increase power consumption or stress the system.
 PRODUCT_PROPERTY_OVERRIDES += aaudio.hw_burst_min_usec=2000
 
-# A2DP offload supported
-PRODUCT_PROPERTY_OVERRIDES += \
-ro.bluetooth.a2dp_offload.supported=true
+# Use the Bluetooth audio HAL for software A2DP. The selected Qualcomm
+# primary HAL does not ship its dynamically loaded A2DP offload library.
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.bluetooth.a2dp_offload.supported=false \
+    persist.bluetooth.a2dp_offload.disabled=true
 
-# A2DP offload disabled (UI toggle property)
-PRODUCT_PROPERTY_OVERRIDES += \
-persist.bluetooth.a2dp_offload.disabled=false
-
-# A2DP offload DSP supported encoder list
-PRODUCT_PROPERTY_OVERRIDES += \
-persist.bluetooth.a2dp_offload.cap=sbc-aac-aptx-aptxhd-ldac
+# This HAL reads the voice session switch at runtime.
+PRODUCT_VENDOR_PROPERTIES += vendor.audio.feature.multi_voice_session.enable=true
 
 # Audio
 $(call soong_config_set,qtiaudio,feature_24bits_camcorder,true)
@@ -124,8 +121,8 @@ PRODUCT_PACKAGES += \
 # and crosshatch targets
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 PRODUCT_RETROFIT_DYNAMIC_PARTITIONS := true
-PRODUCT_PACKAGES += \
-    check_dynamic_partitions \
+PRODUCT_COPY_FILES += \
+    device/google/crosshatch/dynamic_partitions/check_dynamic_partitions.sh:$(TARGET_COPY_OUT_PRODUCT)/bin/check_dynamic_partitions \
 
 AB_OTA_POSTINSTALL_CONFIG += \
     RUN_POSTINSTALL_product=true \

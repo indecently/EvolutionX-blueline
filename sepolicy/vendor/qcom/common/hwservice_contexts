@@ -1,5 +1,6 @@
 vendor.qti.hardware.data.iwlan::IIWlan                          u:object_r:hal_iwlan_hwservice:s0
 vendor.qti.hardware.data.connection::IDataConnection            u:object_r:hal_dataconnection_hwservice:s0
+vendor.qti.hardware.display.allocator::IQtiAllocator            u:object_r:hal_graphics_allocator_hwservice:s0
 com.qualcomm.qti.ant::IAntHci                                   u:object_r:hal_bluetooth_hwservice:s0
 com.qualcomm.qti.imscmservice::IImsCmService                    u:object_r:hal_imsrcsd_hwservice:s0
 com.qualcomm.qti.uceservice::IUceService                        u:object_r:hal_imsrcsd_hwservice:s0

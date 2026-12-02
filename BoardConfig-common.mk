@@ -148,7 +148,7 @@ BOARD_BOOTIMAGE_PARTITION_SIZE := 0x04000000
 ifneq ($(PRODUCT_USE_DYNAMIC_PARTITIONS), true)
 TARGET_COPY_OUT_SYSTEM_EXT := system/system_ext
 else
-BOARD_SYSTEM_EXTIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_SYSTEM_EXTIMAGE_FILE_SYSTEM_TYPE := erofs
 endif
 ifeq ($(PRODUCT_NO_PRODUCT_PARTITION), true)
 # no system_ext partition as well
@@ -163,7 +163,7 @@ BOARD_GOOGLE_DYNAMIC_PARTITIONS_PARTITION_LIST := \
     product \
     system_ext
     
-# Use erofs for vendor image.
+# Use erofs to keep the full-GMS image set within blueline's retrofit group.
 BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := erofs
 
 ifeq ($(PRODUCT_RETROFIT_DYNAMIC_PARTITIONS), true)

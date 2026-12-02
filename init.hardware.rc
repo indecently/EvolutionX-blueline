@@ -53,6 +53,10 @@ service vendor.charger /system/bin/charger
     file /proc/last_kmsg r
 
 on early-init
+    # This 4.9 kernel defaults to strict virtual-memory commit accounting.
+    # Zygote starts before the generic on-boot sysctl change, and Android 17's
+    # ART reservations can otherwise fail with ENOMEM while physical RAM is free.
+    write /proc/sys/vm/overcommit_memory 1
     mount debugfs debugfs /sys/kernel/debug
     chmod 0755 /sys/kernel/debug
     # Enable sched_boost
